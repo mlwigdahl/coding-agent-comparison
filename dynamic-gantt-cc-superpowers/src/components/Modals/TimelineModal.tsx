@@ -72,7 +72,7 @@ export function TimelineModal({ isOpen, onClose }: TimelineModalProps) {
             type="text"
             value={timelineName}
             onChange={(e) => setTimelineName(e.target.value)}
-            className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500"
+            className="w-full px-3 py-2 border border-gray-300 rounded-md input-focus"
             placeholder="Enter timeline name"
             autoFocus
             data-testid="timeline-name-input"
@@ -83,7 +83,7 @@ export function TimelineModal({ isOpen, onClose }: TimelineModalProps) {
         <div className="flex gap-3 pt-4">
           <button
             type="submit"
-            className="flex-1 bg-blue-600 text-white px-4 py-2 rounded-md hover:bg-blue-700 transition-colors font-medium"
+            className="flex-1 bg-blue-600 text-white px-4 py-2 rounded-md hover:bg-blue-700 btn-hover font-medium"
             data-testid="timeline-submit-button"
           >
             Save Timeline
@@ -92,7 +92,7 @@ export function TimelineModal({ isOpen, onClose }: TimelineModalProps) {
           <button
             type="button"
             onClick={handleCancel}
-            className="px-4 py-2 bg-white border border-gray-300 text-gray-700 rounded-md hover:bg-gray-50 transition-colors font-medium"
+            className="px-4 py-2 bg-white border border-gray-300 text-gray-700 rounded-md hover:bg-gray-50 btn-hover font-medium"
             data-testid="timeline-cancel-button"
           >
             Cancel

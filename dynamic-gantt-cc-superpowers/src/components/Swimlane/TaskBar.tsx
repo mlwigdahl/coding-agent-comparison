@@ -28,13 +28,13 @@ export function TaskBar({ task, onTaskClick }: TaskBarProps) {
   return (
     <div
       data-testid="taskbar-container"
-      className="absolute cursor-pointer"
+      className="absolute cursor-pointer taskbar-hover task-transition"
       style={{
         left: `${left}px`,
         top: `${top}px`,
         width: `${width}px`,
         height: `${TASK_HEIGHT}px`,
-        willChange: 'transform',
+        willChange: 'transform, opacity',
       }}
       onClick={() => onTaskClick(task)}
     >

@@ -150,7 +150,7 @@ describe('TaskBar', () => {
 
     const taskBarContainer = container.querySelector('[data-testid="taskbar-container"]');
     expect(taskBarContainer).toHaveStyle({
-      willChange: 'transform',
+      willChange: 'transform, opacity',
     });
   });
 

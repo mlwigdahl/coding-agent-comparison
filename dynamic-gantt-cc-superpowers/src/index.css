@@ -1,3 +1,6 @@
+/* Import animation styles - must be at top for PostCSS */
+@import './styles/animations.css';
+
 @tailwind base;
 @tailwind components;
 @tailwind utilities;

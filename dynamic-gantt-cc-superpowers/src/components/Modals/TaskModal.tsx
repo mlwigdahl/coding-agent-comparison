@@ -130,7 +130,7 @@ export function TaskModal({ isOpen, onClose, task, mode }: TaskModalProps) {
             type="text"
             value={formData.name}
             onChange={(e) => setFormData({ ...formData, name: e.target.value })}
-            className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500"
+            className="w-full px-3 py-2 border border-gray-300 rounded-md input-focus"
             data-testid="task-name-input"
           />
         </div>
@@ -144,7 +144,7 @@ export function TaskModal({ isOpen, onClose, task, mode }: TaskModalProps) {
             id="task-team"
             value={formData.team}
             onChange={(e) => setFormData({ ...formData, team: e.target.value })}
-            className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500"
+            className="w-full px-3 py-2 border border-gray-300 rounded-md input-focus"
             data-testid="task-team-select"
           >
             <option value="">Select a team</option>
@@ -165,7 +165,7 @@ export function TaskModal({ isOpen, onClose, task, mode }: TaskModalProps) {
             id="task-start-quarter"
             value={formData.startQuarter}
             onChange={(e) => setFormData({ ...formData, startQuarter: e.target.value })}
-            className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500"
+            className="w-full px-3 py-2 border border-gray-300 rounded-md input-focus"
             data-testid="task-start-quarter-select"
           >
             {QUARTERS.map((quarter) => (
@@ -185,7 +185,7 @@ export function TaskModal({ isOpen, onClose, task, mode }: TaskModalProps) {
             id="task-end-quarter"
             value={formData.endQuarter}
             onChange={(e) => setFormData({ ...formData, endQuarter: e.target.value })}
-            className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500"
+            className="w-full px-3 py-2 border border-gray-300 rounded-md input-focus"
             data-testid="task-end-quarter-select"
           >
             {QUARTERS.map((quarter) => (
@@ -208,7 +208,7 @@ export function TaskModal({ isOpen, onClose, task, mode }: TaskModalProps) {
             max="100"
             value={formData.progress}
             onChange={(e) => setFormData({ ...formData, progress: parseInt(e.target.value) || 0 })}
-            className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500"
+            className="w-full px-3 py-2 border border-gray-300 rounded-md input-focus"
             data-testid="task-progress-input"
           />
         </div>
@@ -222,7 +222,7 @@ export function TaskModal({ isOpen, onClose, task, mode }: TaskModalProps) {
             id="task-color"
             value={formData.color}
             onChange={(e) => setFormData({ ...formData, color: e.target.value as ColorTheme })}
-            className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500"
+            className="w-full px-3 py-2 border border-gray-300 rounded-md input-focus"
             data-testid="task-color-select"
           >
             <option value="blue">Blue</option>
@@ -234,7 +234,7 @@ export function TaskModal({ isOpen, onClose, task, mode }: TaskModalProps) {
         <div className="flex gap-3 pt-4">
           <button
             type="submit"
-            className="flex-1 bg-blue-600 text-white px-4 py-2 rounded-md hover:bg-blue-700 transition-colors font-medium"
+            className="flex-1 bg-blue-600 text-white px-4 py-2 rounded-md hover:bg-blue-700 btn-hover font-medium"
             data-testid="task-submit-button"
           >
             {mode === 'edit' ? 'Update Task' : 'Add Task'}
@@ -244,7 +244,7 @@ export function TaskModal({ isOpen, onClose, task, mode }: TaskModalProps) {
             <button
               type="button"
               onClick={handleDelete}
-              className="flex items-center gap-2 bg-red-600 text-white px-4 py-2 rounded-md hover:bg-red-700 transition-colors font-medium"
+              className="flex items-center gap-2 bg-red-600 text-white px-4 py-2 rounded-md hover:bg-red-700 btn-hover font-medium"
               data-testid="task-delete-button"
             >
               <Trash size={16} />
@@ -255,7 +255,7 @@ export function TaskModal({ isOpen, onClose, task, mode }: TaskModalProps) {
           <button
             type="button"
             onClick={handleCancel}
-            className="px-4 py-2 bg-white border border-gray-300 text-gray-700 rounded-md hover:bg-gray-50 transition-colors font-medium"
+            className="px-4 py-2 bg-white border border-gray-300 text-gray-700 rounded-md hover:bg-gray-50 btn-hover font-medium"
             data-testid="task-cancel-button"
           >
             Cancel

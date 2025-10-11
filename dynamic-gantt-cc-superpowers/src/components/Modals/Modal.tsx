@@ -42,12 +42,12 @@ export function Modal({ isOpen, onClose, children, title, icon }: ModalProps) {
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center bg-black bg-opacity-50"
+      className="fixed inset-0 z-50 flex items-center justify-center bg-black bg-opacity-50 modal-fade-in"
       onClick={handleBackdropClick}
       data-testid="modal-backdrop"
     >
       <div
-        className="bg-white rounded-lg shadow-xl w-full max-w-md mx-4 relative"
+        className="bg-white rounded-lg shadow-xl w-full max-w-md mx-4 relative modal-slide-in"
         onClick={(e) => e.stopPropagation()}
         data-testid="modal-content"
       >
@@ -60,7 +60,7 @@ export function Modal({ isOpen, onClose, children, title, icon }: ModalProps) {
             </div>
             <button
               onClick={onClose}
-              className="text-gray-400 hover:text-gray-600 transition-colors"
+              className="text-gray-400 hover:text-gray-600 btn-hover"
               aria-label="Close modal"
               data-testid="modal-close-button"
             >
