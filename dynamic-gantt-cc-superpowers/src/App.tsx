@@ -101,10 +101,10 @@ function AppContent() {
       {/* Timeline Grid */}
       <div className="flex-1 overflow-hidden">
         {activeTimeline ? (
-          <TimelineGrid>
+          <TimelineGrid key={state.activeTimelineId}>
             {state.teams.map((team) => (
               <Swimlane
-                key={team.name}
+                key={`${state.activeTimelineId}-${team.name}`}
                 teamName={team.name}
                 tasks={tasksByTeam[team.name]}
                 onTaskClick={handleTaskClick}
