@@ -150,6 +150,86 @@ describe('validateTask', () => {
     expect(errors).toHaveLength(0);
     expect(task.name).toBe('New Task');
   });
+
+  it('should reject missing team', () => {
+    const task: Partial<Task> = {
+      name: 'New Task',
+      startQuarter: 'Q1 2025',
+      endQuarter: 'Q2 2025',
+      progress: 50,
+      color: 'blue',
+    };
+
+    const errors = validateTask(task, mockTimeline, mockTeams);
+    expect(errors).toContain('Team is required');
+  });
+
+  it('should reject missing startQuarter', () => {
+    const task: Partial<Task> = {
+      name: 'New Task',
+      team: 'Team A',
+      endQuarter: 'Q2 2025',
+      progress: 50,
+      color: 'blue',
+    };
+
+    const errors = validateTask(task, mockTimeline, mockTeams);
+    expect(errors).toContain('Start quarter is required');
+  });
+
+  it('should reject missing endQuarter', () => {
+    const task: Partial<Task> = {
+      name: 'New Task',
+      team: 'Team A',
+      startQuarter: 'Q1 2025',
+      progress: 50,
+      color: 'blue',
+    };
+
+    const errors = validateTask(task, mockTimeline, mockTeams);
+    expect(errors).toContain('End quarter is required');
+  });
+
+  it('should reject missing color', () => {
+    const task: Partial<Task> = {
+      name: 'New Task',
+      team: 'Team A',
+      startQuarter: 'Q1 2025',
+      endQuarter: 'Q2 2025',
+      progress: 50,
+    };
+
+    const errors = validateTask(task, mockTimeline, mockTeams);
+    expect(errors).toContain('Color is required');
+  });
+
+  it('should reject task with invalid quarter format', () => {
+    const task: Partial<Task> = {
+      name: 'New Task',
+      team: 'Team A',
+      startQuarter: 'Q5 2025',
+      endQuarter: 'Q2 2025',
+      progress: 50,
+      color: 'blue',
+    };
+
+    const errors = validateTask(task, mockTimeline, mockTeams);
+    expect(errors).toContain('Invalid quarter value');
+  });
+
+  it('should allow updating existing task with same name using excludeId', () => {
+    const task: Partial<Task> = {
+      name: 'Existing Task',
+      team: 'Team A',
+      startQuarter: 'Q1 2025',
+      endQuarter: 'Q2 2025',
+      progress: 50,
+      color: 'blue',
+    };
+
+    const errors = validateTask(task, mockTimeline, mockTeams, '1');
+    expect(errors).toHaveLength(0);
+  });
 });
 
 describe('validateTeamName', () => {
@@ -172,6 +252,16 @@ describe('validateTeamName', () => {
     const errors = validateTeamName('Team A', mockTeams);
     expect(errors).toContain('A team with this name already exists');
   });
+
+  it('should allow updating existing team with excludeName', () => {
+    const errors = validateTeamName('Team A', mockTeams, 'Team A');
+    expect(errors).toHaveLength(0);
+  });
+
+  it('should trim whitespace from team name', () => {
+    const errors = validateTeamName('  Team C  ', mockTeams);
+    expect(errors).toHaveLength(0);
+  });
 });
 
 describe('validateTimelineName', () => {
@@ -193,5 +283,15 @@ describe('validateTimelineName', () => {
   it('should reject duplicate name', () => {
     const errors = validateTimelineName('Timeline A', mockTimelines);
     expect(errors).toContain('A timeline with this name already exists');
+  });
+
+  it('should allow updating existing timeline with excludeId', () => {
+    const errors = validateTimelineName('Timeline A', mockTimelines, '1');
+    expect(errors).toHaveLength(0);
+  });
+
+  it('should trim whitespace from timeline name', () => {
+    const errors = validateTimelineName('  Timeline C  ', mockTimelines);
+    expect(errors).toHaveLength(0);
   });
 });
