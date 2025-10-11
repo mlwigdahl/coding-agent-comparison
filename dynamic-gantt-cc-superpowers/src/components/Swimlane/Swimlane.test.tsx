@@ -86,12 +86,12 @@ describe('Swimlane', () => {
     expect(height).toBeGreaterThanOrEqual(104);
   });
 
-  it('should render placeholder for TaskBar components', () => {
+  it('should render TaskBar components for each task', () => {
     const onTaskClick = vi.fn();
     const { container } = render(<Swimlane teamName="Team A" tasks={mockTasks} onTaskClick={onTaskClick} />);
 
-    // Should render task placeholders (we'll use divs for now since TaskBar is not yet implemented)
-    const taskElements = container.querySelectorAll('[data-testid="task-placeholder"]');
+    // Should render TaskBar components
+    const taskElements = container.querySelectorAll('[data-testid="taskbar-container"]');
     expect(taskElements).toHaveLength(2);
   });
 
@@ -122,16 +122,16 @@ describe('Swimlane', () => {
       <Swimlane teamName="Team A" tasks={overlappingTasks} onTaskClick={onTaskClick} />
     );
 
-    const taskElements = container.querySelectorAll('[data-testid="task-placeholder"]');
+    const taskElements = container.querySelectorAll('[data-testid="taskbar-container"]');
 
-    // First task should be at row 0: 0 * (40 + 8) + 40 = 40px
+    // First task should be at row 0: 0 * (40 + 8) + 8 = 8px
     const task1Style = window.getComputedStyle(taskElements[0]);
     const task1Top = parseInt(task1Style.top);
-    expect(task1Top).toBe(40);
+    expect(task1Top).toBe(8);
 
-    // Second task should be at row 1: 1 * (40 + 8) + 40 = 88px
+    // Second task should be at row 1: 1 * (40 + 8) + 8 = 56px
     const task2Style = window.getComputedStyle(taskElements[1]);
     const task2Top = parseInt(task2Style.top);
-    expect(task2Top).toBe(88);
+    expect(task2Top).toBe(56);
   });
 });

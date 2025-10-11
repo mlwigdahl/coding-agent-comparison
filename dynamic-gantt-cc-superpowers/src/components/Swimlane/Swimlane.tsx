@@ -1,6 +1,7 @@
-import { Task, TaskWithLayout } from '@/types';
+import { Task } from '@/types';
 import { calculateTaskLayout } from '@/services/stacking';
 import { TASK_HEIGHT, ROW_GAP } from '@/constants';
+import { TaskBar } from './TaskBar';
 
 interface SwimlaneProps {
   teamName: string;
@@ -38,40 +39,13 @@ export function Swimlane({ teamName, tasks, onTaskClick }: SwimlaneProps) {
         data-testid="swimlane-container"
       >
         {tasksWithLayout.map((task) => (
-          <TaskPlaceholder
+          <TaskBar
             key={task.id}
             task={task}
             onTaskClick={onTaskClick}
           />
         ))}
       </div>
-    </div>
-  );
-}
-
-interface TaskPlaceholderProps {
-  task: TaskWithLayout;
-  onTaskClick: (task: Task) => void;
-}
-
-// Placeholder component for TaskBar (to be implemented in Task 12)
-function TaskPlaceholder({ task, onTaskClick }: TaskPlaceholderProps) {
-  // Position calculation: row * (TASK_HEIGHT + ROW_GAP) + TASK_HEIGHT
-  const top = task.row * (TASK_HEIGHT + ROW_GAP) + TASK_HEIGHT;
-
-  return (
-    <div
-      data-testid="task-placeholder"
-      className="absolute cursor-pointer border border-gray-400 bg-blue-500 text-white rounded px-2 py-1"
-      style={{
-        top: `${top}px`,
-        left: `${task.startIndex * 80}px`, // QUARTER_WIDTH = 80
-        width: `${(task.endIndex - task.startIndex + 1) * 80}px`,
-        height: `${TASK_HEIGHT}px`,
-      }}
-      onClick={() => onTaskClick(task)}
-    >
-      <div className="text-xs truncate">{task.name}</div>
     </div>
   );
 }
