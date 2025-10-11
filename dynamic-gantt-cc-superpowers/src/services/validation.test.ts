@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { validateTask, validateTeamName, validateTimelineName, ValidationError } from './validation';
+import { validateTask, validateTeamName, validateTimelineName } from './validation';
 import { Task, Timeline, Team } from '@/types';
 
 describe('validateTask', () => {
