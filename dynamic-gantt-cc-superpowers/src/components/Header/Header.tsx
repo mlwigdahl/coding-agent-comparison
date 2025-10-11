@@ -67,6 +67,7 @@ export function Header({
         <button
           className="bg-gray-800 hover:bg-gray-700 text-white px-3 sm:px-4 py-2 rounded flex items-center gap-2 btn-hover text-sm sm:text-base"
           onClick={onExport}
+          data-testid="export-button"
         >
           <Download data-testid="download-icon" size={18} />
           <span className="hidden sm:inline">Export</span>
@@ -76,6 +77,7 @@ export function Header({
         <button
           className="bg-gray-800 hover:bg-gray-700 text-white px-3 sm:px-4 py-2 rounded flex items-center gap-2 btn-hover text-sm sm:text-base"
           onClick={onImport}
+          data-testid="import-button"
         >
           <Upload data-testid="upload-icon" size={18} />
           <span className="hidden sm:inline">Import</span>
