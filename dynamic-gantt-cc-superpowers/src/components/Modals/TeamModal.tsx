@@ -51,7 +51,7 @@ export function TeamModal({ isOpen, onClose }: TeamModalProps) {
         {/* Error Display */}
         {errors.length > 0 && (
           <div
-            className="bg-red-50 border border-red-200 text-red-700 px-4 py-3 rounded"
+            className="bg-red-900 border border-red-700 text-red-200 px-4 py-3 rounded"
             data-testid="error-display"
           >
             <ul className="list-disc list-inside">
@@ -64,7 +64,7 @@ export function TeamModal({ isOpen, onClose }: TeamModalProps) {
 
         {/* Team Name */}
         <div>
-          <label htmlFor="team-name" className="block text-sm font-medium text-gray-700 mb-1">
+          <label htmlFor="team-name" className="block text-sm font-medium text-gray-300 mb-1">
             Team Name
           </label>
           <input
@@ -72,7 +72,7 @@ export function TeamModal({ isOpen, onClose }: TeamModalProps) {
             type="text"
             value={teamName}
             onChange={(e) => setTeamName(e.target.value)}
-            className="w-full px-3 py-2 border border-gray-300 rounded-md input-focus"
+            className="w-full px-3 py-2 bg-gray-700 border border-gray-600 text-gray-100 rounded-md input-focus"
             placeholder="Enter team name"
             autoFocus
             data-testid="team-name-input"
@@ -92,7 +92,7 @@ export function TeamModal({ isOpen, onClose }: TeamModalProps) {
           <button
             type="button"
             onClick={handleCancel}
-            className="px-4 py-2 bg-white border border-gray-300 text-gray-700 rounded-md hover:bg-gray-50 btn-hover font-medium"
+            className="px-4 py-2 bg-gray-700 border border-gray-600 text-gray-200 rounded-md hover:bg-gray-600 btn-hover font-medium"
             data-testid="team-cancel-button"
           >
             Cancel

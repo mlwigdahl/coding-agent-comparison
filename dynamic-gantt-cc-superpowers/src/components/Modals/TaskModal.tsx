@@ -109,7 +109,7 @@ export function TaskModal({ isOpen, onClose, task, mode }: TaskModalProps) {
         {/* Error Display */}
         {errors.length > 0 && (
           <div
-            className="bg-red-50 border border-red-200 text-red-700 px-4 py-3 rounded"
+            className="bg-red-900 border border-red-700 text-red-200 px-4 py-3 rounded"
             data-testid="error-display"
           >
             <ul className="list-disc list-inside">
@@ -122,7 +122,7 @@ export function TaskModal({ isOpen, onClose, task, mode }: TaskModalProps) {
 
         {/* Task Name */}
         <div>
-          <label htmlFor="task-name" className="block text-sm font-medium text-gray-700 mb-1">
+          <label htmlFor="task-name" className="block text-sm font-medium text-gray-300 mb-1">
             Task Name
           </label>
           <input
@@ -130,21 +130,21 @@ export function TaskModal({ isOpen, onClose, task, mode }: TaskModalProps) {
             type="text"
             value={formData.name}
             onChange={(e) => setFormData({ ...formData, name: e.target.value })}
-            className="w-full px-3 py-2 border border-gray-300 rounded-md input-focus"
+            className="w-full px-3 py-2 bg-gray-700 border border-gray-600 text-gray-100 rounded-md input-focus"
             data-testid="task-name-input"
           />
         </div>
 
         {/* Team */}
         <div>
-          <label htmlFor="task-team" className="block text-sm font-medium text-gray-700 mb-1">
+          <label htmlFor="task-team" className="block text-sm font-medium text-gray-300 mb-1">
             Team
           </label>
           <select
             id="task-team"
             value={formData.team}
             onChange={(e) => setFormData({ ...formData, team: e.target.value })}
-            className="w-full px-3 py-2 border border-gray-300 rounded-md input-focus"
+            className="w-full px-3 py-2 bg-gray-700 border border-gray-600 text-gray-100 rounded-md input-focus"
             data-testid="task-team-select"
           >
             <option value="">Select a team</option>
@@ -158,14 +158,14 @@ export function TaskModal({ isOpen, onClose, task, mode }: TaskModalProps) {
 
         {/* Start Quarter */}
         <div>
-          <label htmlFor="task-start-quarter" className="block text-sm font-medium text-gray-700 mb-1">
+          <label htmlFor="task-start-quarter" className="block text-sm font-medium text-gray-300 mb-1">
             Start Quarter
           </label>
           <select
             id="task-start-quarter"
             value={formData.startQuarter}
             onChange={(e) => setFormData({ ...formData, startQuarter: e.target.value })}
-            className="w-full px-3 py-2 border border-gray-300 rounded-md input-focus"
+            className="w-full px-3 py-2 bg-gray-700 border border-gray-600 text-gray-100 rounded-md input-focus"
             data-testid="task-start-quarter-select"
           >
             {QUARTERS.map((quarter) => (
@@ -178,14 +178,14 @@ export function TaskModal({ isOpen, onClose, task, mode }: TaskModalProps) {
 
         {/* End Quarter */}
         <div>
-          <label htmlFor="task-end-quarter" className="block text-sm font-medium text-gray-700 mb-1">
+          <label htmlFor="task-end-quarter" className="block text-sm font-medium text-gray-300 mb-1">
             End Quarter
           </label>
           <select
             id="task-end-quarter"
             value={formData.endQuarter}
             onChange={(e) => setFormData({ ...formData, endQuarter: e.target.value })}
-            className="w-full px-3 py-2 border border-gray-300 rounded-md input-focus"
+            className="w-full px-3 py-2 bg-gray-700 border border-gray-600 text-gray-100 rounded-md input-focus"
             data-testid="task-end-quarter-select"
           >
             {QUARTERS.map((quarter) => (
@@ -198,7 +198,7 @@ export function TaskModal({ isOpen, onClose, task, mode }: TaskModalProps) {
 
         {/* Progress */}
         <div>
-          <label htmlFor="task-progress" className="block text-sm font-medium text-gray-700 mb-1">
+          <label htmlFor="task-progress" className="block text-sm font-medium text-gray-300 mb-1">
             Progress (%)
           </label>
           <input
@@ -208,21 +208,21 @@ export function TaskModal({ isOpen, onClose, task, mode }: TaskModalProps) {
             max="100"
             value={formData.progress}
             onChange={(e) => setFormData({ ...formData, progress: parseInt(e.target.value) || 0 })}
-            className="w-full px-3 py-2 border border-gray-300 rounded-md input-focus"
+            className="w-full px-3 py-2 bg-gray-700 border border-gray-600 text-gray-100 rounded-md input-focus"
             data-testid="task-progress-input"
           />
         </div>
 
         {/* Color Theme */}
         <div>
-          <label htmlFor="task-color" className="block text-sm font-medium text-gray-700 mb-1">
+          <label htmlFor="task-color" className="block text-sm font-medium text-gray-300 mb-1">
             Color Theme
           </label>
           <select
             id="task-color"
             value={formData.color}
             onChange={(e) => setFormData({ ...formData, color: e.target.value as ColorTheme })}
-            className="w-full px-3 py-2 border border-gray-300 rounded-md input-focus"
+            className="w-full px-3 py-2 bg-gray-700 border border-gray-600 text-gray-100 rounded-md input-focus"
             data-testid="task-color-select"
           >
             <option value="blue">Blue</option>
@@ -255,7 +255,7 @@ export function TaskModal({ isOpen, onClose, task, mode }: TaskModalProps) {
           <button
             type="button"
             onClick={handleCancel}
-            className="px-4 py-2 bg-white border border-gray-300 text-gray-700 rounded-md hover:bg-gray-50 btn-hover font-medium"
+            className="px-4 py-2 bg-gray-700 border border-gray-600 text-gray-200 rounded-md hover:bg-gray-600 btn-hover font-medium"
             data-testid="task-cancel-button"
           >
             Cancel

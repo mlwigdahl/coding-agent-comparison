@@ -45,8 +45,9 @@ describe('TaskBar', () => {
     };
     const { container } = render(<TaskBar task={task} onTaskClick={onTaskClick} />);
 
-    const svg = container.querySelector('svg');
-    expect(svg).toHaveAttribute('width', '320'); // 4 * 80 = 320
+    // Container should have correct width (4 * 80 = 320)
+    const taskContainer = container.querySelector('[data-testid="taskbar-container"]');
+    expect(taskContainer).toHaveStyle({ width: '320px' });
   });
 
   it('should use completed color when progress >= 50%', () => {
@@ -58,8 +59,8 @@ describe('TaskBar', () => {
     };
     const { container } = render(<TaskBar task={task} onTaskClick={onTaskClick} />);
 
-    const mainRect = container.querySelector('rect[data-testid="task-main-rect"]');
-    expect(mainRect).toHaveAttribute('fill', '#1e40af'); // blue completed
+    const mainRect = container.querySelector('[data-testid="task-main-rect"]');
+    expect(mainRect).toHaveStyle({ backgroundColor: '#1e40af' }); // blue completed
   });
 
   it('should use uncompleted color when progress < 50%', () => {
@@ -71,8 +72,8 @@ describe('TaskBar', () => {
     };
     const { container } = render(<TaskBar task={task} onTaskClick={onTaskClick} />);
 
-    const mainRect = container.querySelector('rect[data-testid="task-main-rect"]');
-    expect(mainRect).toHaveAttribute('fill', '#3b82f6'); // blue uncompleted
+    const mainRect = container.querySelector('[data-testid="task-main-rect"]');
+    expect(mainRect).toHaveStyle({ backgroundColor: '#3b82f6' }); // blue uncompleted
   });
 
   it('should render progress bar with correct width', () => {
@@ -85,8 +86,9 @@ describe('TaskBar', () => {
     };
     const { container } = render(<TaskBar task={task} onTaskClick={onTaskClick} />);
 
-    const progressRect = container.querySelector('rect[data-testid="progress-bar"]');
-    expect(progressRect).toHaveAttribute('width', '240'); // 75% of 320 = 240
+    const progressBar = container.querySelector('[data-testid="progress-bar"]');
+    // Progress bar width is 75% (CSS percentage)
+    expect(progressBar).toHaveStyle({ width: '75%' });
   });
 
   it('should call onTaskClick when clicked', async () => {
@@ -109,24 +111,25 @@ describe('TaskBar', () => {
     };
     const { container } = render(<TaskBar task={task} onTaskClick={onTaskClick} />);
 
-    const mainRect = container.querySelector('rect[data-testid="task-main-rect"]');
-    expect(mainRect).toHaveAttribute('fill', '#3730a3'); // indigo completed
+    const mainRect = container.querySelector('[data-testid="task-main-rect"]');
+    expect(mainRect).toHaveStyle({ backgroundColor: '#3730a3' }); // indigo completed
   });
 
   it('should render with semicircular ends (rounded rect)', () => {
     const onTaskClick = vi.fn();
     const { container } = render(<TaskBar task={mockTask} onTaskClick={onTaskClick} />);
 
-    const mainRect = container.querySelector('rect[data-testid="task-main-rect"]');
-    expect(mainRect).toHaveAttribute('rx', '20'); // Half of TASK_HEIGHT
+    const mainRect = container.querySelector('[data-testid="task-main-rect"]');
+    expect(mainRect).toHaveStyle({ borderRadius: '20px' }); // Half of TASK_HEIGHT
   });
 
   it('should render with outline stroke', () => {
     const onTaskClick = vi.fn();
     const { container } = render(<TaskBar task={mockTask} onTaskClick={onTaskClick} />);
 
-    const mainRect = container.querySelector('rect[data-testid="task-main-rect"]');
-    expect(mainRect).toHaveAttribute('stroke-width', '2');
+    const mainRect = container.querySelector('[data-testid="task-main-rect"]');
+    // Check for border property
+    expect(mainRect).toHaveStyle({ border: expect.stringContaining('2px solid') });
   });
 
   it('should position task in different rows', () => {
@@ -154,13 +157,13 @@ describe('TaskBar', () => {
     });
   });
 
-  it('should render text layer separately from SVG layer', () => {
+  it('should render text layer separately from background layer', () => {
     const onTaskClick = vi.fn();
     const { container } = render(<TaskBar task={mockTask} onTaskClick={onTaskClick} />);
 
-    // Check for SVG layer
-    const svg = container.querySelector('svg');
-    expect(svg).toBeInTheDocument();
+    // Check for background layer (main rect)
+    const mainRect = container.querySelector('[data-testid="task-main-rect"]');
+    expect(mainRect).toBeInTheDocument();
 
     // Check for DOM text layer
     const textContainer = container.querySelector('[data-testid="taskbar-text"]');

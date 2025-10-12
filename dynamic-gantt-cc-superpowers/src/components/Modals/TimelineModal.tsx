@@ -51,7 +51,7 @@ export function TimelineModal({ isOpen, onClose }: TimelineModalProps) {
         {/* Error Display */}
         {errors.length > 0 && (
           <div
-            className="bg-red-50 border border-red-200 text-red-700 px-4 py-3 rounded"
+            className="bg-red-900 border border-red-700 text-red-200 px-4 py-3 rounded"
             data-testid="error-display"
           >
             <ul className="list-disc list-inside">
@@ -64,7 +64,7 @@ export function TimelineModal({ isOpen, onClose }: TimelineModalProps) {
 
         {/* Timeline Name */}
         <div>
-          <label htmlFor="timeline-name" className="block text-sm font-medium text-gray-700 mb-1">
+          <label htmlFor="timeline-name" className="block text-sm font-medium text-gray-300 mb-1">
             Timeline Name
           </label>
           <input
@@ -72,7 +72,7 @@ export function TimelineModal({ isOpen, onClose }: TimelineModalProps) {
             type="text"
             value={timelineName}
             onChange={(e) => setTimelineName(e.target.value)}
-            className="w-full px-3 py-2 border border-gray-300 rounded-md input-focus"
+            className="w-full px-3 py-2 bg-gray-700 border border-gray-600 text-gray-100 rounded-md input-focus"
             placeholder="Enter timeline name"
             autoFocus
             data-testid="timeline-name-input"
@@ -92,7 +92,7 @@ export function TimelineModal({ isOpen, onClose }: TimelineModalProps) {
           <button
             type="button"
             onClick={handleCancel}
-            className="px-4 py-2 bg-white border border-gray-300 text-gray-700 rounded-md hover:bg-gray-50 btn-hover font-medium"
+            className="px-4 py-2 bg-gray-700 border border-gray-600 text-gray-200 rounded-md hover:bg-gray-600 btn-hover font-medium"
             data-testid="timeline-cancel-button"
           >
             Cancel

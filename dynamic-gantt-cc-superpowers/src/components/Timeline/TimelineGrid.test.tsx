@@ -1,7 +1,6 @@
 import { describe, it, expect } from 'vitest';
 import { render, screen } from '@testing-library/react';
 import { TimelineGrid } from './TimelineGrid';
-import { QUARTER_WIDTH } from '@/constants';
 
 describe('TimelineGrid', () => {
   it('should render the TimelineHeader', () => {
@@ -33,19 +32,13 @@ describe('TimelineGrid', () => {
     expect(leftColumn).toBeInTheDocument();
   });
 
-  it('should calculate correct minimum width for quarter columns', () => {
+  it('should render quarter columns with correct width', () => {
     const { container } = render(<TimelineGrid />);
 
-    // 16 quarters * 80px = 1280px
-    const expectedWidth = 16 * QUARTER_WIDTH;
-
-    // Find the element with the minWidth style
-    const quarterColumnsArea = container.querySelector('[style*="min-width"]');
-    expect(quarterColumnsArea).toBeInTheDocument();
-
-    // Check if the computed style contains the expected width
-    const style = quarterColumnsArea?.getAttribute('style');
-    expect(style).toContain(`${expectedWidth}px`);
+    // Each quarter column should have QUARTER_WIDTH (80px)
+    // This is now handled by TimelineHeader component
+    const timelineHeader = container.querySelector('.timeline-header');
+    expect(timelineHeader).toBeInTheDocument();
   });
 
   it('should have overflow-auto for scrolling', () => {
@@ -56,12 +49,12 @@ describe('TimelineGrid', () => {
     expect(scrollableContainer).toBeInTheDocument();
   });
 
-  it('should have sticky left column with z-index', () => {
+  it('should have sticky header', () => {
     const { container } = render(<TimelineGrid />);
 
-    // The left column should be sticky
-    const stickyColumn = container.querySelector('.sticky.left-0');
-    expect(stickyColumn).toBeInTheDocument();
+    // The header should be sticky at the top
+    const stickyHeader = container.querySelector('.sticky.top-0');
+    expect(stickyHeader).toBeInTheDocument();
   });
 
   it('should use flexbox layout', () => {

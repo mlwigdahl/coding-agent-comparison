@@ -76,12 +76,12 @@
 }
 
 /* Task bar hover - slight elevation and brightness */
+/* Important: Don't override position transitions from task-transition */
 .taskbar-hover {
-  transition: transform 0.2s ease-in-out, filter 0.2s ease-in-out, box-shadow 0.2s ease-in-out;
+  transition: filter 0.2s ease-in-out, box-shadow 0.2s ease-in-out;
 }
 
 .taskbar-hover:hover {
-  transform: translateY(-2px);
   filter: brightness(1.1);
   box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
 }

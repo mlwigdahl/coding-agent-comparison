@@ -23,24 +23,24 @@ export function Swimlane({ teamName, tasks, onTaskClick }: SwimlaneProps) {
     : TASK_HEIGHT + ROW_GAP;
 
   return (
-    <div className="swimlane flex border-b border-gray-200">
+    <div className="swimlane flex border-b border-gray-700">
       {/* Left column: Team name and task count */}
-      <div className="w-48 flex-shrink-0 p-4 border-r border-gray-200 bg-white sticky left-0 z-10">
-        <div className="font-medium text-gray-900">
+      <div className="w-[150px] flex-shrink-0 p-4 border-r border-gray-700 bg-gray-800 sticky left-0 z-10">
+        <div className="font-medium text-gray-100">
           {teamName}{' '}
-          <span className="text-gray-500 font-normal">({tasks.length})</span>
+          <span className="text-gray-400 font-normal">({tasks.length})</span>
         </div>
       </div>
 
       {/* Task area */}
       <div
-        className="flex-1 relative bg-gray-50"
+        className="flex-1 relative bg-gray-850"
         style={{ minHeight: `${swimlaneHeight}px` }}
         data-testid="swimlane-container"
       >
         {tasksWithLayout.map((task) => (
           <TaskBar
-            key={task.id}
+            key={task.name}
             task={task}
             onTaskClick={onTaskClick}
           />

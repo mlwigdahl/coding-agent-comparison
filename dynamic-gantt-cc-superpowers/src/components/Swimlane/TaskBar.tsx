@@ -1,3 +1,4 @@
+import React from 'react';
 import { TaskWithLayout } from '@/types';
 import { COLORS, QUARTER_WIDTH, TASK_HEIGHT, ROW_GAP } from '@/constants';
 
@@ -12,6 +13,13 @@ export function TaskBar({ task, onTaskClick }: TaskBarProps) {
   const left = task.startIndex * QUARTER_WIDTH;
   const top = task.row * (TASK_HEIGHT + ROW_GAP) + ROW_GAP;
 
+  // Add entry animation class on mount
+  const [isEntering, setIsEntering] = React.useState(true);
+  React.useEffect(() => {
+    const timer = setTimeout(() => setIsEntering(false), 100);
+    return () => clearTimeout(timer);
+  }, []);
+
   // Determine color based on progress (>= 50% = completed)
   const colorScheme = task.progress >= 50 ? 'completed' : 'uncompleted';
   const fillColor = COLORS[task.color][colorScheme];
@@ -19,8 +27,8 @@ export function TaskBar({ task, onTaskClick }: TaskBarProps) {
   // Calculate darker stroke color (darken by ~20%)
   const strokeColor = darkenColor(fillColor, 0.2);
 
-  // Progress bar width
-  const progressWidth = (task.progress / 100) * width;
+  // Progress bar width as percentage (0-100)
+  const progressPercent = task.progress;
 
   // Border radius for semicircular ends (half of height)
   const borderRadius = TASK_HEIGHT / 2;
@@ -35,47 +43,40 @@ export function TaskBar({ task, onTaskClick }: TaskBarProps) {
         width: `${width}px`,
         height: `${TASK_HEIGHT}px`,
         willChange: 'transform, opacity',
+        transition: 'left 2s ease-in-out, top 2s ease-in-out, width 2s ease-in-out, opacity 2s ease-in-out',
+        opacity: isEntering ? 0 : 1,
       }}
       onClick={() => onTaskClick(task)}
     >
-      {/* SVG Layer: Task bar with progress indicator */}
-      <svg
-        width={width}
-        height={TASK_HEIGHT}
-        className="absolute top-0 left-0"
-        style={{ pointerEvents: 'none' }}
+      {/* Main task bar with rounded ends */}
+      <div
+        data-testid="task-main-rect"
+        className="absolute inset-0"
+        style={{
+          backgroundColor: fillColor,
+          borderRadius: `${borderRadius}px`,
+          border: `2px solid ${strokeColor}`,
+          overflow: 'hidden', // Ensures progress bar respects rounded corners
+        }}
       >
-        {/* Main task rectangle with semicircular ends */}
-        <rect
-          data-testid="task-main-rect"
-          x="0"
-          y="0"
-          width={width}
-          height={TASK_HEIGHT}
-          rx={borderRadius}
-          ry={borderRadius}
-          fill={fillColor}
-          stroke={strokeColor}
-          strokeWidth="2"
-        />
-
         {/* Progress bar at bottom */}
-        <rect
+        <div
           data-testid="progress-bar"
-          x="0"
-          y={TASK_HEIGHT - 4}
-          width={progressWidth}
-          height="4"
-          rx="2"
-          ry="2"
-          fill={COLORS.orange}
+          className="absolute bottom-0 left-0"
+          style={{
+            width: `${progressPercent}%`,
+            height: '5px',
+            backgroundColor: COLORS.orange,
+            opacity: 0.9,
+            transition: 'width 2s ease-in-out', // Progress bar animates with task
+          }}
         />
-      </svg>
+      </div>
 
-      {/* DOM Layer: Text content (NEVER scaled) */}
+      {/* Text content layer */}
       <div
         data-testid="taskbar-text"
-        className="absolute top-0 left-0 w-full h-full flex items-center justify-between px-3 text-white text-sm font-medium"
+        className="absolute inset-0 flex items-center justify-between px-4 text-white text-sm font-medium"
         style={{
           pointerEvents: 'none',
           fontSize: '14px', // Fixed font size - NEVER animate this

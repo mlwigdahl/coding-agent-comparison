@@ -70,7 +70,7 @@ function AppContent() {
   };
 
   return (
-    <div className="w-full h-full flex flex-col bg-gray-50">
+    <div className="w-full h-full flex flex-col bg-gray-900">
       {/* Header */}
       <Header
         timelines={state.timelines}
@@ -85,12 +85,12 @@ function AppContent() {
 
       {/* Error notification */}
       {error && (
-        <div className="bg-red-50 border-b border-red-200 text-red-700 px-6 py-3">
+        <div className="bg-red-900 border-b border-red-700 text-red-200 px-6 py-3">
           <div className="flex justify-between items-center">
             <span>{error}</span>
             <button
               onClick={clearError}
-              className="text-red-700 hover:text-red-900 font-bold"
+              className="text-red-200 hover:text-red-100 font-bold"
             >
               ×
             </button>
@@ -101,10 +101,10 @@ function AppContent() {
       {/* Timeline Grid */}
       <div className="flex-1 overflow-hidden">
         {activeTimeline ? (
-          <TimelineGrid key={state.activeTimelineId}>
+          <TimelineGrid>
             {state.teams.map((team) => (
               <Swimlane
-                key={`${state.activeTimelineId}-${team.name}`}
+                key={team.name}
                 teamName={team.name}
                 tasks={tasksByTeam[team.name]}
                 onTaskClick={handleTaskClick}
@@ -112,7 +112,7 @@ function AppContent() {
             ))}
           </TimelineGrid>
         ) : (
-          <div className="flex items-center justify-center h-full text-gray-500">
+          <div className="flex items-center justify-center h-full text-gray-400 bg-gray-900">
             <div className="text-center">
               <p className="text-lg mb-2">No timeline selected</p>
               <button

@@ -1,9 +1,8 @@
-/* Import animation styles - must be at top for PostCSS */
-@import './styles/animations.css';
+/* Tailwind v4 - import the framework */
+@import "tailwindcss";
 
-@tailwind base;
-@tailwind components;
-@tailwind utilities;
+/* Import animation styles after Tailwind */
+@import './styles/animations.css';
 
 body {
   margin: 0;

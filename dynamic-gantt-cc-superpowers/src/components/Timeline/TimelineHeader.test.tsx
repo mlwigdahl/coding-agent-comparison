@@ -43,7 +43,7 @@ describe('TimelineHeader', () => {
     const { container } = render(<TimelineHeader />);
 
     // Check that we have border styling for Q1 columns (year separators)
-    const yearSeparators = container.querySelectorAll('.border-l-2.border-gray-400');
+    const yearSeparators = container.querySelectorAll('.border-l-2.border-gray-600');
 
     // We have 4 Q1 columns (one for each year: 2025, 2026, 2027, 2028)
     expect(yearSeparators.length).toBe(4);
@@ -64,8 +64,8 @@ describe('TimelineHeader', () => {
     const boldElements = container.querySelectorAll('.font-bold');
     expect(boldElements.length).toBeGreaterThan(0);
 
-    // Check for gray year labels
-    const grayElements = container.querySelectorAll('.text-gray-500');
+    // Check for gray year labels (updated to text-gray-400 for dark theme)
+    const grayElements = container.querySelectorAll('.text-gray-400');
     expect(grayElements.length).toBeGreaterThan(0);
   });
 });
