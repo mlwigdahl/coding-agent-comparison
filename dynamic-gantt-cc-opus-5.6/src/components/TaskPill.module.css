@@ -1,0 +1,60 @@
+.pill {
+  --fill: var(--blue);
+
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  width: 100%;
+  padding: 0 14px 3px;
+  color: var(--surface);
+  background: var(--fill);
+  border: 1.5px solid color-mix(in srgb, var(--fill) 80%, black);
+  border-radius: 9999px;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.pill[data-complete='true'] {
+  --fill: var(--blue-done);
+}
+
+.pill[data-color='indigo'] {
+  --fill: var(--indigo);
+}
+
+.pill[data-color='indigo'][data-complete='true'] {
+  --fill: var(--indigo-done);
+}
+
+.pill:hover {
+  filter: brightness(1.08);
+}
+
+.name {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.percent {
+  flex: none;
+}
+
+/* Inset past the rounded ends, which would otherwise hide the bar at low percentages. */
+.track {
+  position: absolute;
+  right: 18px;
+  bottom: 2px;
+  left: 18px;
+  height: 3px;
+}
+
+.bar {
+  display: block;
+  height: 100%;
+  background: var(--orange);
+  border-radius: 2px;
+}

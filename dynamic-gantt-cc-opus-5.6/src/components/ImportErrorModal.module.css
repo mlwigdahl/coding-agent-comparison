@@ -1,0 +1,7 @@
+.list {
+  margin: 14px 0 18px;
+  padding-left: 20px;
+  color: var(--danger);
+  font-size: 13px;
+  overflow-wrap: anywhere;
+}

@@ -1,0 +1,45 @@
+.header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px 24px;
+  padding: 10px 16px;
+  color: var(--surface);
+  background: var(--header-bg);
+}
+
+.group {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+
+/* Keeps the actions on the right when the header wraps. */
+.group:last-child {
+  margin-left: auto;
+}
+
+.logo {
+  flex: none;
+  color: var(--blue);
+}
+
+.title {
+  margin-right: 8px;
+  font-size: 18px;
+  font-weight: 700;
+}
+
+.select {
+  min-width: 140px;
+  max-width: 240px;
+  height: 34px;
+  padding: 0 8px;
+  color: var(--surface);
+  background: var(--header-control);
+  border: 1px solid var(--header-line);
+  border-radius: var(--radius);
+  text-overflow: ellipsis;
+}

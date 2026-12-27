@@ -1,0 +1,44 @@
+.row {
+  position: sticky;
+  z-index: 3;
+  top: 0;
+  display: grid;
+  grid-template-columns: var(--team-col) 1fr;
+  background: var(--surface-muted);
+  border-bottom: 1px solid var(--line-year);
+}
+
+.corner {
+  position: sticky;
+  z-index: 1;
+  left: 0;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 0 16px;
+  background: var(--surface-muted);
+  font-weight: 700;
+}
+
+/* The gradient draws a 1px separator at the start of each year. */
+.quarters {
+  display: grid;
+  grid-template-columns: repeat(16, minmax(0, 1fr));
+  background: linear-gradient(to right, var(--line-year) 1px, transparent 1px) 0 0 / 25% 100%;
+}
+
+.cell {
+  padding: 8px 0;
+  line-height: 1.25;
+  text-align: center;
+}
+
+.quarter {
+  display: block;
+  font-weight: 700;
+}
+
+.year {
+  color: var(--text-muted);
+  font-size: 12px;
+}

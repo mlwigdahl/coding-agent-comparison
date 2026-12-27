@@ -1,0 +1,57 @@
+{
+  "scenarios": [
+    {
+      "name": "Main Timeline",
+      "tasks": [
+        {
+          "name": "Onboarding Flow",
+          "swimlane": "Pet Fish",
+          "startQuarter": "Q1 2025",
+          "endQuarter": "Q3 2025",
+          "progress": 90,
+          "color": "blue"
+        },
+        {
+          "name": "Dispense -- Basic",
+          "swimlane": "Pet Fish",
+          "startQuarter": "Q3 2025",
+          "endQuarter": "Q4 2025",
+          "progress": 0,
+          "color": "indigo"
+        },
+        {
+          "name": "Signature Capture",
+          "swimlane": "Infrastructure",
+          "startQuarter": "Q2 2025",
+          "endQuarter": "Q4 2025",
+          "progress": 0,
+          "color": "blue"
+        }
+      ]
+    },
+    {
+      "name": "Aggressive Timeline",
+      "tasks": [
+        {
+          "name": "Onboarding Flow",
+          "swimlane": "Pet Fish",
+          "startQuarter": "Q1 2025",
+          "endQuarter": "Q2 2025",
+          "progress": 100,
+          "color": "blue"
+        },
+        {
+          "name": "Signature Capture",
+          "swimlane": "Infrastructure",
+          "startQuarter": "Q2 2025",
+          "endQuarter": "Q4 2025",
+          "progress": 0,
+          "color": "blue"
+        }
+      ]
+    }
+  ],
+  "activeScenario": "Main Timeline",
+  "swimlanes": ["Pet Fish", "Infrastructure"],
+  "exportDate": "2025-08-26T17:25:25.117Z"
+}

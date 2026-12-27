@@ -1,0 +1,64 @@
+.scroller {
+  flex: 1;
+  min-height: 0;
+  overflow: auto;
+  isolation: isolate;
+}
+
+.content {
+  min-width: calc(var(--team-col) + 16 * var(--quarter-min));
+}
+
+.body {
+  position: relative;
+}
+
+.taskLayer {
+  position: absolute;
+  z-index: 1;
+  top: 0;
+  right: 0;
+  left: var(--team-col);
+  pointer-events: none;
+}
+
+.pill {
+  position: absolute;
+  padding: 0 2px;
+  pointer-events: auto;
+}
+
+/* Keep both transitions identical, so pills stay inside their lanes while moving. */
+.switching .pill {
+  transition:
+    left 2s ease-in-out,
+    width 2s ease-in-out,
+    top 2s ease-in-out,
+    opacity 2s ease-in-out;
+}
+
+.switching .lane {
+  transition: height 2s ease-in-out;
+}
+
+@starting-style {
+  .switching .pill {
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .switching .pill,
+  .switching .lane {
+    transition-duration: 0s;
+  }
+}
+
+.empty {
+  position: sticky;
+  left: 0;
+  padding: 64px 16px;
+  color: var(--text-muted);
+  font-size: 16px;
+  text-align: center;
+}

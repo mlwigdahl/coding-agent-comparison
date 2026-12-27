@@ -1,0 +1,35 @@
+.lane {
+  display: grid;
+  grid-template-columns: var(--team-col) 1fr;
+  height: 100%;
+  border-bottom: 1px solid var(--line);
+}
+
+/* Above the pills (z-index 1), which slide beneath it when scrolling sideways. */
+.label {
+  position: sticky;
+  z-index: 2;
+  left: 0;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+  padding: 0 16px;
+  background: var(--surface);
+}
+
+.name {
+  overflow: hidden;
+  font-weight: 600;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.count {
+  flex: none;
+  color: var(--text-muted);
+}
+
+.track {
+  background: linear-gradient(to right, var(--line-year) 1px, transparent 1px) 0 0 / 25% 100%;
+}

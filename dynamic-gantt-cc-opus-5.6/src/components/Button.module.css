@@ -1,0 +1,53 @@
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 34px;
+  padding: 6px 12px;
+  border: 1px solid transparent;
+  border-radius: var(--radius);
+  font-weight: 500;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.button svg {
+  width: 16px;
+  height: 16px;
+}
+
+.button:hover:not(:disabled) {
+  filter: brightness(0.92);
+}
+
+.button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.primary {
+  color: var(--surface);
+  background: var(--blue);
+}
+
+.danger {
+  color: var(--surface);
+  background: var(--danger);
+}
+
+.secondary {
+  color: var(--text);
+  background: var(--surface);
+  border-color: var(--line-year);
+}
+
+.ghost {
+  color: var(--surface);
+  background: var(--header-control);
+  border-color: var(--header-line);
+}
+
+.ghost:hover:not(:disabled) {
+  filter: brightness(1.3);
+}

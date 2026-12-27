@@ -1,0 +1,29 @@
+.field {
+  display: grid;
+  align-content: start;
+  gap: 4px;
+  min-width: 0;
+  font-weight: 500;
+}
+
+.control {
+  width: 100%;
+  height: 36px;
+  padding: 0 10px;
+  color: var(--text);
+  background: var(--surface);
+  border: 1px solid var(--line-year);
+  border-radius: var(--radius);
+  font-weight: 400;
+}
+
+.control[aria-invalid='true'] {
+  border-color: var(--danger);
+}
+
+.error {
+  color: var(--danger);
+  font-size: 13px;
+  font-weight: 400;
+  overflow-wrap: anywhere;
+}
